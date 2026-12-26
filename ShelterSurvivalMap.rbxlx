@@ -42,7 +42,27 @@
         <token name="BottomSurface">0</token>
       </Properties>
     </Item>
-    <Item class="SpawnLocation" referent="RBX000005">
+    <Item class="Part" referent="RBX000005">
+      <Properties>
+        <string name="Name">RedSquare</string>
+        <bool name="Anchored">true</bool>
+        <bool name="CanCollide">true</bool>
+        <Color3uint8 name="Color3uint8">4292615710</Color3uint8>
+        <token name="Material">272</token>
+        <CoordinateFrame name="CFrame">
+          <X>0</X><Y>4</Y><Z>-28</Z>
+          <R00>1</R00><R01>0</R01><R02>0</R02>
+          <R10>0</R10><R11>1</R11><R12>0</R12>
+          <R20>0</R20><R21>0</R21><R22>1</R22>
+        </CoordinateFrame>
+        <Vector3 name="size">
+          <X>8</X><Y>8</Y><Z>8</Z>
+        </Vector3>
+        <token name="TopSurface">0</token>
+        <token name="BottomSurface">0</token>
+      </Properties>
+    </Item>
+    <Item class="SpawnLocation" referent="RBX000006">
       <Properties>
         <string name="Name">SpawnLocation</string>
         <bool name="Anchored">true</bool>
@@ -62,7 +82,7 @@
       </Properties>
     </Item>
   </Item>
-  <Item class="Lighting" referent="RBX000006">
+  <Item class="Lighting" referent="RBX000007">
     <Properties>
       <string name="Name">Lighting</string>
       <float name="ClockTime">17.8</float>
@@ -75,7 +95,7 @@
       </Color3>
       <bool name="GlobalShadows">true</bool>
     </Properties>
-    <Item class="Atmosphere" referent="RBX000007">
+    <Item class="Atmosphere" referent="RBX000008">
       <Properties>
         <string name="Name">Atmosphere</string>
         <float name="Density">0.32</float>
@@ -86,11 +106,11 @@
       </Properties>
     </Item>
   </Item>
-  <Item class="ReplicatedStorage" referent="RBX000008">
+  <Item class="ReplicatedStorage" referent="RBX000009">
     <Properties>
       <string name="Name">ReplicatedStorage</string>
     </Properties>
-    <Item class="ModuleScript" referent="RBX000009">
+    <Item class="ModuleScript" referent="RBX00000A">
       <Properties>
         <string name="Name">GameConfig</string>
         <ProtectedString name="Source"><![CDATA[-- GameConfig.luau
@@ -213,11 +233,11 @@ return GameConfig
       </Properties>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="RBX00000A">
+  <Item class="ServerScriptService" referent="RBX00000B">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
-    <Item class="ModuleScript" referent="RBX00000B">
+    <Item class="ModuleScript" referent="RBX00000C">
       <Properties>
         <string name="Name">ModelBuilder</string>
         <ProtectedString name="Source"><![CDATA[-- ModelBuilder.luau
@@ -1169,7 +1189,7 @@ return ModelBuilder
 ]]></ProtectedString>
       </Properties>
     </Item>
-    <Item class="Script" referent="RBX00000C">
+    <Item class="Script" referent="RBX00000D">
       <Properties>
         <string name="Name">GameManager</string>
         <ProtectedString name="Source"><![CDATA[-- GameManager.server.luau
@@ -1804,15 +1824,15 @@ end)
       </Properties>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="RBX00000D">
+  <Item class="StarterPlayer" referent="RBX00000E">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="RBX00000E">
+    <Item class="StarterPlayerScripts" referent="RBX00000F">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-    <Item class="LocalScript" referent="RBX00000F">
+    <Item class="LocalScript" referent="RBX000010">
       <Properties>
         <string name="Name">ClientController</string>
         <ProtectedString name="Source"><![CDATA[-- ClientController.client.luau

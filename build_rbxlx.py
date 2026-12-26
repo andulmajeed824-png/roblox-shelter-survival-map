@@ -97,6 +97,7 @@ def build():
       </Properties>
     </Item>
 {make_part_item("Baseplate", (0, -1, 0), (260, 2, 260), (62, 82, 54), material_token=1280)}
+{make_part_item("RedSquare", (0, 4, -28), (8, 8, 8), (220, 30, 30), material_token=272)}
     <Item class="SpawnLocation" referent="{next_ref()}">
       <Properties>
         <string name="Name">SpawnLocation</string>
