@@ -1,0 +1,2084 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Workspace" referent="RBX000001">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="StreamingEnabled">false</bool>
+    </Properties>
+    <Item class="Camera" referent="RBX000002">
+      <Properties>
+        <string name="Name">Camera</string>
+        <CoordinateFrame name="CFrame">
+          <X>0</X><Y>26</Y><Z>-15</Z>
+          <R00>1</R00><R01>0</R01><R02>0</R02>
+          <R10>0</R10><R11>0.866</R11><R12>-0.5</R12>
+          <R20>0</R20><R21>0.5</R21><R22>0.866</R22>
+        </CoordinateFrame>
+      </Properties>
+    </Item>
+    <Item class="Terrain" referent="RBX000003">
+      <Properties>
+        <string name="Name">Terrain</string>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX000004">
+      <Properties>
+        <string name="Name">Baseplate</string>
+        <bool name="Anchored">true</bool>
+        <bool name="CanCollide">true</bool>
+        <Color3uint8 name="Color3uint8">4282274358</Color3uint8>
+        <token name="Material">1280</token>
+        <CoordinateFrame name="CFrame">
+          <X>0</X><Y>-1</Y><Z>0</Z>
+          <R00>1</R00><R01>0</R01><R02>0</R02>
+          <R10>0</R10><R11>1</R11><R12>0</R12>
+          <R20>0</R20><R21>0</R21><R22>1</R22>
+        </CoordinateFrame>
+        <Vector3 name="size">
+          <X>260</X><Y>2</Y><Z>260</Z>
+        </Vector3>
+        <token name="TopSurface">0</token>
+        <token name="BottomSurface">0</token>
+      </Properties>
+    </Item>
+    <Item class="SpawnLocation" referent="RBX000005">
+      <Properties>
+        <string name="Name">SpawnLocation</string>
+        <bool name="Anchored">true</bool>
+        <bool name="CanCollide">true</bool>
+        <bool name="Neutral">true</bool>
+        <float name="Duration">0</float>
+        <Color3uint8 name="Color3uint8">4281511775</Color3uint8>
+        <CoordinateFrame name="CFrame">
+          <X>0</X><Y>1.25</Y><Z>-49</Z>
+          <R00>1</R00><R01>0</R01><R02>0</R02>
+          <R10>0</R10><R11>1</R11><R12>0</R12>
+          <R20>0</R20><R21>0</R21><R22>1</R22>
+        </CoordinateFrame>
+        <Vector3 name="size">
+          <X>8</X><Y>0.5</Y><Z>8</Z>
+        </Vector3>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="Lighting" referent="RBX000006">
+    <Properties>
+      <string name="Name">Lighting</string>
+      <float name="ClockTime">17.8</float>
+      <float name="Brightness">1.9</float>
+      <Color3 name="Ambient">
+        <R>0.28</R><G>0.26</G><B>0.32</B>
+      </Color3>
+      <Color3 name="OutdoorAmbient">
+        <R>0.42</R><G>0.36</G><B>0.44</B>
+      </Color3>
+      <bool name="GlobalShadows">true</bool>
+    </Properties>
+    <Item class="Atmosphere" referent="RBX000007">
+      <Properties>
+        <string name="Name">Atmosphere</string>
+        <float name="Density">0.32</float>
+        <float name="Haze">1.6</float>
+        <Color3 name="Color">
+          <R>0.72</R><G>0.56</G><B>0.48</B>
+        </Color3>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="ReplicatedStorage" referent="RBX000008">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="ModuleScript" referent="RBX000009">
+      <Properties>
+        <string name="Name">GameConfig</string>
+        <ProtectedString name="Source"><![CDATA[-- GameConfig.luau
+-- الإعدادات الأساسية للعبة إنقاذ العائلة والملجأ
+
+local GameConfig = {}
+
+GameConfig.MAX_CARRY_ITEMS = 3
+GameConfig.ROUND_DURATION = 180 -- 3 دقائق للإنقاذ
+GameConfig.PLAYER_MAX_HEALTH = 100
+
+GameConfig.SHELTER_CENTER = Vector3.new(0, 3, -55)
+GameConfig.SHELTER_SAFE_RADIUS = 18
+
+GameConfig.FAMILY_MEMBERS = {
+	{
+		Id = "Wife",
+		ArabicName = "الزوجة",
+		ShirtColor = Color3.fromRGB(168, 62, 118),
+		PantsColor = Color3.fromRGB(48, 52, 74),
+		HairColor = Color3.fromRGB(45, 28, 18),
+		SkinColor = Color3.fromRGB(240, 200, 168),
+		Scale = 0.96,
+		SpawnPos = Vector3.new(-32, 1.5, 24),
+	},
+	{
+		Id = "Son",
+		ArabicName = "الولد",
+		ShirtColor = Color3.fromRGB(42, 125, 210),
+		PantsColor = Color3.fromRGB(42, 54, 72),
+		HairColor = Color3.fromRGB(28, 22, 18),
+		SkinColor = Color3.fromRGB(238, 198, 164),
+		Scale = 0.72,
+		SpawnPos = Vector3.new(34, 1.5, 18),
+	},
+	{
+		Id = "Daughter",
+		ArabicName = "البنت",
+		ShirtColor = Color3.fromRGB(232, 112, 152),
+		PantsColor = Color3.fromRGB(210, 175, 225),
+		HairColor = Color3.fromRGB(58, 34, 20),
+		SkinColor = Color3.fromRGB(244, 204, 172),
+		Scale = 0.68,
+		SpawnPos = Vector3.new(12, 1.5, 52),
+	},
+}
+
+GameConfig.WEAPONS = {
+	M4Rifle = {
+		Id = "M4Rifle",
+		ArabicName = "بندقية M4 التكتيكية",
+		Damage = 38,
+		FireRate = 0.14,
+		Range = 140,
+		Pellets = 1,
+		Spread = 0.015,
+		Color = Color3.fromRGB(36, 40, 46),
+		Accent = Color3.fromRGB(215, 155, 45),
+		IsMelee = false,
+	},
+	Shotgun = {
+		Id = "Shotgun",
+		ArabicName = "شوزن قتالي",
+		Damage = 24,
+		FireRate = 0.68,
+		Range = 65,
+		Pellets = 6,
+		Spread = 0.09,
+		Color = Color3.fromRGB(46, 46, 50),
+		Accent = Color3.fromRGB(130, 82, 46),
+		IsMelee = false,
+	},
+	Pistol = {
+		Id = "Pistol",
+		ArabicName = "مسدس تكتيكي",
+		Damage = 28,
+		FireRate = 0.25,
+		Range = 100,
+		Pellets = 1,
+		Spread = 0.02,
+		Color = Color3.fromRGB(30, 34, 40),
+		Accent = Color3.fromRGB(90, 195, 255),
+		IsMelee = false,
+	},
+	Axe = {
+		Id = "Axe",
+		ArabicName = "فأس النجاة",
+		Damage = 60,
+		FireRate = 0.5,
+		Range = 10,
+		Pellets = 1,
+		Spread = 0,
+		Color = Color3.fromRGB(122, 74, 42),
+		Accent = Color3.fromRGB(190, 198, 208),
+		IsMelee = true,
+	},
+}
+
+GameConfig.SUPPLIES = {
+	{ Id = "Water", ArabicName = "ماء شرب", Color = Color3.fromRGB(56, 178, 245), Shape = "Bottle" },
+	{ Id = "Food", ArabicName = "معلبات طعام", Color = Color3.fromRGB(230, 140, 45), Shape = "Can" },
+	{ Id = "Medkit", ArabicName = "حقيبة إسعاف", Color = Color3.fromRGB(235, 58, 58), Shape = "Box" },
+	{ Id = "Radio", ArabicName = "راديو طوارئ", Color = Color3.fromRGB(55, 65, 78), Shape = "Radio" },
+	{ Id = "Ammo", ArabicName = "ذخيرة أسلحة", Color = Color3.fromRGB(92, 112, 62), Shape = "Crate" },
+	{ Id = "Flashlight", ArabicName = "كشاف قوي", Color = Color3.fromRGB(245, 205, 55), Shape = "Cylinder" },
+}
+
+GameConfig.ZOMBIE_CONFIG = {
+	MaxAlive = 9,
+	SpawnInterval = 5.5,
+	BaseHealth = 110,
+	WalkSpeed = 12.5,
+	Damage = 14,
+	AttackCooldown = 1.15,
+	AttackRange = 4.6,
+}
+
+return GameConfig
+]]></ProtectedString>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="RBX00000A">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="ModuleScript" referent="RBX00000B">
+      <Properties>
+        <string name="Name">ModelBuilder</string>
+        <ProtectedString name="Source"><![CDATA[-- ModelBuilder.luau
+-- بناء مجسمات الأسلحة المحسّنة، الأغراض المرمية بوضوح، العائلة، الزومبي المحسّن، والملجأ
+
+local ModelBuilder = {}
+
+local function createPart(props)
+	local p = Instance.new("Part")
+	p.Anchored = props.Anchored ~= false
+	p.CanCollide = props.CanCollide ~= false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Material = props.Material or Enum.Material.SmoothPlastic
+	p.Color = props.Color or Color3.fromRGB(160, 160, 160)
+	p.Size = props.Size or Vector3.new(2, 2, 2)
+	if props.Shape then
+		p.Shape = props.Shape
+	end
+	if props.CFrame then
+		p.CFrame = props.CFrame
+	elseif props.Position then
+		p.Position = props.Position
+	end
+	p.Name = props.Name or "Part"
+	p.Transparency = props.Transparency or 0
+	p.CastShadow = props.CastShadow ~= false
+	if props.Parent then
+		p.Parent = props.Parent
+	end
+	return p
+end
+
+local function weldParts(basePart, otherPart)
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = basePart
+	weld.Part1 = otherPart
+	weld.Parent = basePart
+	return weld
+end
+
+-- إضافة تأثير واضح ومضيء للأغراض المرمية على الأرض
+function ModelBuilder.ApplyGroundVisibility(model, displayName, highlightColor, promptText, actionText)
+	local primary = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart")
+	if not primary then return end
+
+	-- تحديد واضح (Highlight) حتى يظهر الغرض بوضوح على الأرض
+	local oldHighlight = model:FindFirstChild("GroundHighlight")
+	if oldHighlight then oldHighlight:Destroy() end
+	local hl = Instance.new("Highlight")
+	hl.Name = "GroundHighlight"
+	hl.FillColor = highlightColor
+	hl.FillTransparency = 0.72
+	hl.OutlineColor = highlightColor
+	hl.OutlineTransparency = 0.05
+	hl.DepthMode = Enum.HighlightDepthMode.Occluded
+	hl.Parent = model
+
+	-- إضاءة خفيفة تحت الغرض
+	local oldLight = primary:FindFirstChild("GroundGlow")
+	if oldLight then oldLight:Destroy() end
+	local light = Instance.new("PointLight")
+	light.Name = "GroundGlow"
+	light.Color = highlightColor
+	light.Brightness = 1.4
+	light.Range = 7
+	light.Parent = primary
+
+	-- لوحة اسم واضحة فوق الغرض
+	local oldGui = primary:FindFirstChild("ItemTag")
+	if oldGui then oldGui:Destroy() end
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "ItemTag"
+	bb.Size = UDim2.new(0, 150, 0, 36)
+	bb.StudsOffset = Vector3.new(0, 2.2, 0)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 42
+	bb.Parent = primary
+
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.new(1, 0, 1, 0)
+	bg.BackgroundColor3 = Color3.fromRGB(16, 20, 28)
+	bg.BackgroundTransparency = 0.25
+	bg.BorderSizePixel = 0
+	bg.Parent = bb
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = bg
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = highlightColor
+	stroke.Thickness = 1.6
+	stroke.Parent = bg
+
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.new(1, -8, 1, 0)
+	label.Position = UDim2.new(0, 4, 0, 0)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBold
+	label.TextSize = 14
+	label.TextColor3 = Color3.fromRGB(255, 255, 255)
+	label.Text = displayName
+	label.Parent = bg
+
+	-- زر التقاط ProximityPrompt
+	local oldPrompt = primary:FindFirstChild("PickupPrompt")
+	if oldPrompt then oldPrompt:Destroy() end
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "PickupPrompt"
+	prompt.ObjectText = promptText or displayName
+	prompt.ActionText = actionText or "التقاط"
+	prompt.HoldDuration = 0.15
+	prompt.MaxActivationDistance = 10
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = primary
+
+	return prompt
+end
+
+-- بناء سلاح محسّن ومفصّل (للأرض أو كـ Tool)
+function ModelBuilder.BuildWeaponGeometry(weaponDef, parentObj, isTool)
+	local parts = {}
+
+	local handle = createPart({
+		Name = "Handle",
+		Size = Vector3.new(0.45, 0.55, 1.5),
+		Color = weaponDef.Color,
+		Material = Enum.Material.Metal,
+		Anchored = not isTool,
+		CanCollide = not isTool,
+		Parent = parentObj,
+	})
+	table.insert(parts, handle)
+
+	if weaponDef.Id == "M4Rifle" then
+		handle.Size = Vector3.new(0.36, 0.52, 1.8)
+		local barrel = createPart({
+			Name = "Barrel",
+			Size = Vector3.new(0.18, 0.18, 1.9),
+			Color = Color3.fromRGB(22, 24, 28),
+			Material = Enum.Material.Metal,
+			CFrame = handle.CFrame * CFrame.new(0, 0.08, -1.55),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local muzzle = createPart({
+			Name = "Muzzle",
+			Size = Vector3.new(0.24, 0.24, 0.35),
+			Color = weaponDef.Accent,
+			Material = Enum.Material.Neon,
+			CFrame = handle.CFrame * CFrame.new(0, 0.08, -2.55),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local stock = createPart({
+			Name = "Stock",
+			Size = Vector3.new(0.3, 0.55, 1.15),
+			Color = Color3.fromRGB(48, 52, 58),
+			Material = Enum.Material.Plastic,
+			CFrame = handle.CFrame * CFrame.new(0, -0.05, 1.35),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local mag = createPart({
+			Name = "Magazine",
+			Size = Vector3.new(0.24, 0.95, 0.38),
+			Color = weaponDef.Accent,
+			Material = Enum.Material.Metal,
+			CFrame = handle.CFrame * CFrame.new(0, -0.58, -0.25) * CFrame.Angles(math.rad(-14), 0, 0),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local scope = createPart({
+			Name = "Scope",
+			Size = Vector3.new(0.22, 0.24, 0.85),
+			Color = Color3.fromRGB(26, 28, 34),
+			Material = Enum.Material.Metal,
+			CFrame = handle.CFrame * CFrame.new(0, 0.38, -0.1),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local laserDot = createPart({
+			Name = "SightGlow",
+			Size = Vector3.new(0.12, 0.12, 0.12),
+			Color = Color3.fromRGB(255, 70, 70),
+			Material = Enum.Material.Neon,
+			CFrame = handle.CFrame * CFrame.new(0, 0.38, -0.54),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		for _, p in ipairs({ barrel, muzzle, stock, mag, scope, laserDot }) do
+			weldParts(handle, p)
+			table.insert(parts, p)
+		end
+
+	elseif weaponDef.Id == "Shotgun" then
+		handle.Size = Vector3.new(0.4, 0.48, 1.65)
+		local barrel = createPart({
+			Name = "Barrel",
+			Size = Vector3.new(0.24, 0.24, 2.05),
+			Color = Color3.fromRGB(28, 30, 34),
+			Material = Enum.Material.Metal,
+			CFrame = handle.CFrame * CFrame.new(0, 0.1, -1.65),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local pump = createPart({
+			Name = "Pump",
+			Size = Vector3.new(0.36, 0.3, 0.95),
+			Color = weaponDef.Accent,
+			Material = Enum.Material.Wood,
+			CFrame = handle.CFrame * CFrame.new(0, -0.1, -1.25),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local stock = createPart({
+			Name = "Stock",
+			Size = Vector3.new(0.34, 0.56, 1.25),
+			Color = weaponDef.Accent,
+			Material = Enum.Material.Wood,
+			CFrame = handle.CFrame * CFrame.new(0, -0.12, 1.25) * CFrame.Angles(math.rad(-10), 0, 0),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local muzzle = createPart({
+			Name = "Muzzle",
+			Size = Vector3.new(0.26, 0.26, 0.2),
+			Color = Color3.fromRGB(255, 160, 60),
+			Material = Enum.Material.Neon,
+			CFrame = handle.CFrame * CFrame.new(0, 0.1, -2.7),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		for _, p in ipairs({ barrel, pump, stock, muzzle }) do
+			weldParts(handle, p)
+			table.insert(parts, p)
+		end
+
+	elseif weaponDef.Id == "Pistol" then
+		handle.Size = Vector3.new(0.28, 0.42, 1.05)
+		local grip = createPart({
+			Name = "Grip",
+			Size = Vector3.new(0.26, 0.72, 0.34),
+			Color = Color3.fromRGB(24, 26, 30),
+			Material = Enum.Material.Plastic,
+			CFrame = handle.CFrame * CFrame.new(0, -0.45, 0.34) * CFrame.Angles(math.rad(15), 0, 0),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local slide = createPart({
+			Name = "Slide",
+			Size = Vector3.new(0.3, 0.24, 1.25),
+			Color = Color3.fromRGB(64, 70, 82),
+			Material = Enum.Material.Metal,
+			CFrame = handle.CFrame * CFrame.new(0, 0.16, -0.12),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local muzzle = createPart({
+			Name = "Muzzle",
+			Size = Vector3.new(0.16, 0.16, 0.18),
+			Color = weaponDef.Accent,
+			Material = Enum.Material.Neon,
+			CFrame = handle.CFrame * CFrame.new(0, 0.16, -0.78),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		for _, p in ipairs({ grip, slide, muzzle }) do
+			weldParts(handle, p)
+			table.insert(parts, p)
+		end
+
+	else -- Axe
+		handle.Size = Vector3.new(0.24, 2.4, 0.24)
+		handle.Material = Enum.Material.Wood
+		local blade = createPart({
+			Name = "Blade",
+			Size = Vector3.new(0.14, 0.9, 1.05),
+			Color = weaponDef.Accent,
+			Material = Enum.Material.Metal,
+			CFrame = handle.CFrame * CFrame.new(0, 0.9, -0.45),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		local edge = createPart({
+			Name = "Muzzle",
+			Size = Vector3.new(0.16, 0.92, 0.18),
+			Color = Color3.fromRGB(235, 245, 255),
+			Material = Enum.Material.Neon,
+			CFrame = handle.CFrame * CFrame.new(0, 0.9, -0.96),
+			Anchored = not isTool,
+			CanCollide = false,
+			Parent = parentObj,
+		})
+		for _, p in ipairs({ blade, edge }) do
+			weldParts(handle, p)
+			table.insert(parts, p)
+		end
+	end
+
+	return handle, parts
+end
+
+-- إنشاء سلاح مرمي على الأرض بشكل واضح ومرتب
+function ModelBuilder.CreateGroundWeapon(weaponDef, position, parentFolder)
+	local model = Instance.new("Model")
+	model.Name = "Weapon_" .. weaponDef.Id
+	model:SetAttribute("ItemType", "Weapon")
+	model:SetAttribute("WeaponId", weaponDef.Id)
+	model:SetAttribute("DisplayName", weaponDef.ArabicName)
+
+	local handle = ModelBuilder.BuildWeaponGeometry(weaponDef, model, false)
+	model.PrimaryPart = handle
+	-- وضعية مرمية طبيعية على الأرض (مائلة قليلاً لتكون واضحة جداً)
+	local groundCF = CFrame.new(position + Vector3.new(0, 0.55, 0)) * CFrame.Angles(0, math.rad(math.random(0, 359)), math.rad(78))
+	model:PivotTo(groundCF)
+	model.Parent = parentFolder
+
+	ModelBuilder.ApplyGroundVisibility(
+		model,
+		weaponDef.ArabicName,
+		Color3.fromRGB(255, 195, 55),
+		weaponDef.ArabicName,
+		"التقاط السلاح"
+	)
+
+	return model
+end
+
+-- إنشاء غرض/مؤونة مرمية على الأرض بشكل واضح
+function ModelBuilder.CreateGroundSupply(supplyDef, position, parentFolder)
+	local model = Instance.new("Model")
+	model.Name = "Supply_" .. supplyDef.Id
+	model:SetAttribute("ItemType", "Supply")
+	model:SetAttribute("SupplyId", supplyDef.Id)
+	model:SetAttribute("DisplayName", supplyDef.ArabicName)
+
+	local base
+	if supplyDef.Shape == "Bottle" then
+		base = createPart({
+			Name = "Primary",
+			Size = Vector3.new(0.85, 1.5, 0.85),
+			Shape = Enum.PartType.Cylinder,
+			Color = supplyDef.Color,
+			Material = Enum.Material.Glass,
+			Parent = model,
+		})
+		local cap = createPart({
+			Name = "Cap",
+			Size = Vector3.new(0.45, 0.3, 0.45),
+			Color = Color3.fromRGB(240, 245, 255),
+			CFrame = base.CFrame * CFrame.new(0.85, 0, 0),
+			Parent = model,
+		})
+		weldParts(base, cap)
+	elseif supplyDef.Shape == "Box" then
+		base = createPart({
+			Name = "Primary",
+			Size = Vector3.new(1.7, 0.9, 1.25),
+			Color = Color3.fromRGB(245, 245, 248),
+			Material = Enum.Material.SmoothPlastic,
+			Parent = model,
+		})
+		local cross1 = createPart({
+			Name = "Cross1",
+			Size = Vector3.new(0.7, 0.12, 0.24),
+			Color = supplyDef.Color,
+			Material = Enum.Material.Neon,
+			CFrame = base.CFrame * CFrame.new(0, 0.48, 0),
+			Parent = model,
+		})
+		local cross2 = createPart({
+			Name = "Cross2",
+			Size = Vector3.new(0.24, 0.12, 0.7),
+			Color = supplyDef.Color,
+			Material = Enum.Material.Neon,
+			CFrame = base.CFrame * CFrame.new(0, 0.48, 0),
+			Parent = model,
+		})
+		weldParts(base, cross1)
+		weldParts(base, cross2)
+	elseif supplyDef.Shape == "Crate" then
+		base = createPart({
+			Name = "Primary",
+			Size = Vector3.new(1.8, 1.0, 1.2),
+			Color = supplyDef.Color,
+			Material = Enum.Material.Metal,
+			Parent = model,
+		})
+		local stripe = createPart({
+			Name = "Stripe",
+			Size = Vector3.new(1.84, 0.22, 1.24),
+			Color = Color3.fromRGB(235, 195, 50),
+			CFrame = base.CFrame,
+			Parent = model,
+		})
+		weldParts(base, stripe)
+	else
+		base = createPart({
+			Name = "Primary",
+			Size = Vector3.new(1.25, 1.05, 1.1),
+			Color = supplyDef.Color,
+			Material = Enum.Material.Metal,
+			Parent = model,
+		})
+		local accent = createPart({
+			Name = "Accent",
+			Size = Vector3.new(1.3, 0.25, 0.4),
+			Color = Color3.fromRGB(255, 235, 140),
+			Material = Enum.Material.Neon,
+			CFrame = base.CFrame * CFrame.new(0, 0.3, 0),
+			Parent = model,
+		})
+		weldParts(base, accent)
+	end
+
+	model.PrimaryPart = base
+	-- مرمي على الأرض بزاوية واضحة وطبيعية
+	local groundCF = CFrame.new(position + Vector3.new(0, 0.65, 0)) * CFrame.Angles(math.rad(math.random(-12, 12)), math.rad(math.random(0, 359)), math.rad(math.random(-15, 15)))
+	model:PivotTo(groundCF)
+	model.Parent = parentFolder
+
+	ModelBuilder.ApplyGroundVisibility(
+		model,
+		supplyDef.ArabicName,
+		Color3.fromRGB(70, 225, 255),
+		supplyDef.ArabicName,
+		"التقاط (حد 3)"
+	)
+
+	return model
+end
+
+-- بناء فرد من العائلة (الزوجة / الولد / البنت) مرمي/جالس على الأرض بانتظار الإنقاذ
+function ModelBuilder.CreateFamilyMember(memberDef, parentFolder)
+	local s = memberDef.Scale or 1
+	local model = Instance.new("Model")
+	model.Name = "Family_" .. memberDef.Id
+	model:SetAttribute("ItemType", "Family")
+	model:SetAttribute("FamilyId", memberDef.Id)
+	model:SetAttribute("DisplayName", memberDef.ArabicName)
+	model:SetAttribute("Rescued", false)
+
+	local torso = createPart({
+		Name = "Torso",
+		Size = Vector3.new(2 * s, 2 * s, 1 * s),
+		Color = memberDef.ShirtColor,
+		Material = Enum.Material.Fabric,
+		Parent = model,
+	})
+	local head = createPart({
+		Name = "Head",
+		Size = Vector3.new(1.25 * s, 1.25 * s, 1.25 * s),
+		Color = memberDef.SkinColor,
+		Material = Enum.Material.SmoothPlastic,
+		CFrame = torso.CFrame * CFrame.new(0, 1.65 * s, 0),
+		Parent = model,
+	})
+	local hair = createPart({
+		Name = "Hair",
+		Size = Vector3.new(1.36 * s, 0.6 * s, 1.36 * s),
+		Color = memberDef.HairColor,
+		Material = Enum.Material.SmoothPlastic,
+		CFrame = head.CFrame * CFrame.new(0, 0.42 * s, 0.05 * s),
+		Parent = model,
+	})
+	-- عينان
+	for _, side in ipairs({ -1, 1 }) do
+		local eye = createPart({
+			Name = "Eye",
+			Size = Vector3.new(0.18 * s, 0.18 * s, 0.08 * s),
+			Color = Color3.fromRGB(25, 25, 30),
+			CFrame = head.CFrame * CFrame.new(side * 0.28 * s, 0.08 * s, -0.62 * s),
+			Parent = model,
+		})
+		weldParts(torso, eye)
+	end
+	-- ذراعان ممدودتان طلباً للنجدة
+	for _, side in ipairs({ -1, 1 }) do
+		local arm = createPart({
+			Name = side == -1 and "LeftArm" or "RightArm",
+			Size = Vector3.new(0.75 * s, 1.85 * s, 0.75 * s),
+			Color = memberDef.ShirtColor,
+			Material = Enum.Material.Fabric,
+			CFrame = torso.CFrame * CFrame.new(side * 1.45 * s, 0.35 * s, -0.45 * s) * CFrame.Angles(math.rad(-60), 0, math.rad(side * 15)),
+			Parent = model,
+		})
+		weldParts(torso, arm)
+	end
+	-- قدمان
+	for _, side in ipairs({ -1, 1 }) do
+		local leg = createPart({
+			Name = side == -1 and "LeftLeg" or "RightLeg",
+			Size = Vector3.new(0.85 * s, 1.9 * s, 0.85 * s),
+			Color = memberDef.PantsColor,
+			Material = Enum.Material.Fabric,
+			CFrame = torso.CFrame * CFrame.new(side * 0.52 * s, -1.85 * s, 0),
+			Parent = model,
+		})
+		weldParts(torso, leg)
+	end
+
+	weldParts(torso, head)
+	weldParts(torso, hair)
+	model.PrimaryPart = torso
+
+	-- وضعية مستلقية/جالسة على الأرض بوضوح
+	local spawnCF = CFrame.new(memberDef.SpawnPos + Vector3.new(0, 0.8 * s, 0)) * CFrame.Angles(math.rad(-75), math.rad(math.random(0, 359)), 0)
+	model:PivotTo(spawnCF)
+	model.Parent = parentFolder
+
+	ModelBuilder.ApplyGroundVisibility(
+		model,
+		"أنقذ " .. memberDef.ArabicName .. "!",
+		Color3.fromRGB(65, 255, 130),
+		memberDef.ArabicName,
+		"حمل إلى الملجأ"
+	)
+
+	return model
+end
+
+-- بناء زومبي محسّن ومرعب (عيون حمراء متوهجة، جلد متعفن، ملابس ممزقة، أذرع ممدودة)
+function ModelBuilder.CreateEnhancedZombie(spawnPos, zombieCfg, parentFolder)
+	local model = Instance.new("Model")
+	model.Name = "EnhancedZombie"
+	model:SetAttribute("IsZombie", true)
+
+	local hrp = createPart({
+		Name = "HumanoidRootPart",
+		Size = Vector3.new(2, 2, 1),
+		Transparency = 1,
+		Anchored = false,
+		CanCollide = true,
+		Position = spawnPos + Vector3.new(0, 3.2, 0),
+		Parent = model,
+	})
+
+	local skinColor = Color3.fromRGB(96, 128, 86)
+	local darkSkin = Color3.fromRGB(72, 96, 68)
+	local tornShirt = Color3.fromRGB(58, 52, 54)
+	local tornPants = Color3.fromRGB(40, 44, 52)
+	local bloodAccent = Color3.fromRGB(130, 22, 22)
+
+	local torso = createPart({
+		Name = "Torso",
+		Size = Vector3.new(2.1, 2.2, 1.1),
+		Color = tornShirt,
+		Material = Enum.Material.CorrodedMetal,
+		Anchored = false,
+		CanCollide = false,
+		CFrame = hrp.CFrame * CFrame.Angles(math.rad(-10), 0, 0),
+		Parent = model,
+	})
+	weldParts(hrp, torso)
+
+	-- بقع/تفاصيل دم وتمزق على الصدر
+	local chestScar = createPart({
+		Name = "ChestDetail",
+		Size = Vector3.new(1.1, 0.7, 1.15),
+		Color = bloodAccent,
+		Material = Enum.Material.SmoothPlastic,
+		Anchored = false,
+		CanCollide = false,
+		CFrame = torso.CFrame * CFrame.new(0.25, 0.2, 0),
+		Parent = model,
+	})
+	weldParts(torso, chestScar)
+
+	-- الرأس المائل قليلاً لإعطاء طابع زومبي مخيف
+	local head = createPart({
+		Name = "Head",
+		Size = Vector3.new(1.4, 1.4, 1.4),
+		Color = skinColor,
+		Material = Enum.Material.Slate,
+		Anchored = false,
+		CanCollide = false,
+		CFrame = torso.CFrame * CFrame.new(0, 1.75, -0.15) * CFrame.Angles(math.rad(8), 0, math.rad(12)),
+		Parent = model,
+	})
+	weldParts(torso, head)
+
+	-- عيون حمراء متوهجة
+	for _, side in ipairs({ -1, 1 }) do
+		local eye = createPart({
+			Name = "GlowingEye",
+			Size = Vector3.new(0.24, 0.16, 0.12),
+			Color = Color3.fromRGB(255, 32, 32),
+			Material = Enum.Material.Neon,
+			Anchored = false,
+			CanCollide = false,
+			CFrame = head.CFrame * CFrame.new(side * 0.3, 0.14, -0.68),
+			Parent = model,
+		})
+		weldParts(head, eye)
+	end
+
+	-- فك/فم داكن
+	local jaw = createPart({
+		Name = "Jaw",
+		Size = Vector3.new(0.7, 0.25, 0.15),
+		Color = Color3.fromRGB(55, 14, 14),
+		Material = Enum.Material.SmoothPlastic,
+		Anchored = false,
+		CanCollide = false,
+		CFrame = head.CFrame * CFrame.new(0, -0.35, -0.68),
+		Parent = model,
+	})
+	weldParts(head, jaw)
+
+	-- أذرع الزومبي الممدودة للأمام للهجوم
+	for _, side in ipairs({ -1, 1 }) do
+		local arm = createPart({
+			Name = side == -1 and "LeftArm" or "RightArm",
+			Size = Vector3.new(0.8, 2.2, 0.8),
+			Color = darkSkin,
+			Material = Enum.Material.Slate,
+			Anchored = false,
+			CanCollide = false,
+			CFrame = torso.CFrame * CFrame.new(side * 1.45, 0.4, -0.95) * CFrame.Angles(math.rad(-82), 0, math.rad(side * 8)),
+			Parent = model,
+		})
+		local claw = createPart({
+			Name = "Claw",
+			Size = Vector3.new(0.75, 0.35, 0.75),
+			Color = bloodAccent,
+			Material = Enum.Material.SmoothPlastic,
+			Anchored = false,
+			CanCollide = false,
+			CFrame = arm.CFrame * CFrame.new(0, -1.15, 0),
+			Parent = model,
+		})
+		weldParts(torso, arm)
+		weldParts(arm, claw)
+	end
+
+	-- الأرجل
+	for _, side in ipairs({ -1, 1 }) do
+		local leg = createPart({
+			Name = side == -1 and "LeftLeg" or "RightLeg",
+			Size = Vector3.new(0.88, 2.1, 0.88),
+			Color = tornPants,
+			Material = Enum.Material.Fabric,
+			Anchored = false,
+			CanCollide = false,
+			CFrame = hrp.CFrame * CFrame.new(side * 0.54, -2.0, 0),
+			Parent = model,
+		})
+		weldParts(hrp, leg)
+	end
+
+	-- شريط صحة يظهر فوق الزومبي عند إصابته
+	local hum = Instance.new("Humanoid")
+	hum.MaxHealth = zombieCfg.BaseHealth
+	hum.Health = zombieCfg.BaseHealth
+	hum.WalkSpeed = zombieCfg.WalkSpeed
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.Subject
+	hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.DisplayWhenDamaged
+	hum.NameDisplayDistance = 0
+	hum.Parent = model
+
+	-- توهج خفيف حول عيون الزومبي
+	local zLight = Instance.new("PointLight")
+	zLight.Color = Color3.fromRGB(255, 45, 45)
+	zLight.Brightness = 0.9
+	zLight.Range = 6
+	zLight.Parent = head
+
+	model.PrimaryPart = hrp
+	model.Parent = parentFolder
+	return model
+end
+
+-- بناء بيئة الماب الكاملة (البيت، الملجأ، الشارع، الأعمدة، السيارات)
+function ModelBuilder.BuildWorldEnvironment(workspaceRoot)
+	local envFolder = workspaceRoot:FindFirstChild("MapEnvironment")
+	if envFolder then envFolder:Destroy() end
+	envFolder = Instance.new("Folder")
+	envFolder.Name = "MapEnvironment"
+	envFolder.Parent = workspaceRoot
+
+	-- ===== 1. الملجأ المحصن (Shelter / Bunker) =====
+	local shelter = Instance.new("Model")
+	shelter.Name = "Shelter"
+	shelter.Parent = envFolder
+
+	local sc = Vector3.new(0, 0, -55)
+	-- أرضية الملجأ
+	createPart({
+		Name = "ShelterFloor",
+		Size = Vector3.new(30, 1, 26),
+		Position = sc + Vector3.new(0, 0.5, 0),
+		Color = Color3.fromRGB(64, 70, 78),
+		Material = Enum.Material.Concrete,
+		Parent = shelter,
+	})
+	-- جدران الملجأ الخرسانية
+	createPart({
+		Name = "BackWall",
+		Size = Vector3.new(30, 12, 1.5),
+		Position = sc + Vector3.new(0, 6.5, -12.5),
+		Color = Color3.fromRGB(76, 82, 92),
+		Material = Enum.Material.Concrete,
+		Parent = shelter,
+	})
+	createPart({
+		Name = "LeftWall",
+		Size = Vector3.new(1.5, 12, 26),
+		Position = sc + Vector3.new(-14.25, 6.5, 0),
+		Color = Color3.fromRGB(76, 82, 92),
+		Material = Enum.Material.Concrete,
+		Parent = shelter,
+	})
+	createPart({
+		Name = "RightWall",
+		Size = Vector3.new(1.5, 12, 26),
+		Position = sc + Vector3.new(14.25, 6.5, 0),
+		Color = Color3.fromRGB(76, 82, 92),
+		Material = Enum.Material.Concrete,
+		Parent = shelter,
+	})
+	-- الجدار الأمامي بفتحة بوابة واسعة
+	createPart({
+		Name = "FrontWallLeft",
+		Size = Vector3.new(10, 12, 1.5),
+		Position = sc + Vector3.new(-10, 6.5, 12.5),
+		Color = Color3.fromRGB(72, 78, 86),
+		Material = Enum.Material.Metal,
+		Parent = shelter,
+	})
+	createPart({
+		Name = "FrontWallRight",
+		Size = Vector3.new(10, 12, 1.5),
+		Position = sc + Vector3.new(10, 6.5, 12.5),
+		Color = Color3.fromRGB(72, 78, 86),
+		Material = Enum.Material.Metal,
+		Parent = shelter,
+	})
+	createPart({
+		Name = "FrontHeader",
+		Size = Vector3.new(10, 3, 1.5),
+		Position = sc + Vector3.new(0, 11, 12.5),
+		Color = Color3.fromRGB(52, 58, 66),
+		Material = Enum.Material.Metal,
+		Parent = shelter,
+	})
+	-- سقف الملجأ
+	createPart({
+		Name = "ShelterRoof",
+		Size = Vector3.new(31, 1.5, 27),
+		Position = sc + Vector3.new(0, 13.25, 0),
+		Color = Color3.fromRGB(54, 58, 64),
+		Material = Enum.Material.Metal,
+		Parent = shelter,
+	})
+	-- لوحة مضيئة فوق باب الملجأ
+	local signPart = createPart({
+		Name = "ShelterSign",
+		Size = Vector3.new(9.5, 2.2, 0.4),
+		Position = sc + Vector3.new(0, 11, 13.4),
+		Color = Color3.fromRGB(22, 32, 26),
+		Material = Enum.Material.SmoothPlastic,
+		Parent = shelter,
+	})
+	local sGui = Instance.new("SurfaceGui")
+	sGui.Face = Enum.NormalId.Front
+	sGui.Parent = signPart
+	local sTxt = Instance.new("TextLabel")
+	sTxt.Size = UDim2.new(1, 0, 1, 0)
+	sTxt.BackgroundTransparency = 1
+	sTxt.Font = Enum.Font.GothamBlack
+	sTxt.TextScaled = true
+	sTxt.TextColor3 = Color3.fromRGB(90, 255, 145)
+	sTxt.Text = "الملجأ الآمن"
+	sTxt.Parent = sGui
+
+	-- منطقة التفريغ الخضراء المضيئة داخل الملجأ
+	local dropZone = createPart({
+		Name = "ShelterDropZone",
+		Size = Vector3.new(18, 0.35, 16),
+		Position = sc + Vector3.new(0, 1.1, 0),
+		Color = Color3.fromRGB(45, 210, 110),
+		Material = Enum.Material.Neon,
+		Transparency = 0.65,
+		CanCollide = false,
+		Parent = shelter,
+	})
+	local bunkerLight = Instance.new("PointLight")
+	bunkerLight.Color = Color3.fromRGB(220, 255, 230)
+	bunkerLight.Brightness = 2.2
+	bunkerLight.Range = 36
+	bunkerLight.Parent = dropZone
+
+	-- رفوف لتخزين الأغراض داخل الملجأ
+	createPart({
+		Name = "SupplyShelf",
+		Size = Vector3.new(12, 2.6, 3),
+		Position = sc + Vector3.new(0, 2.3, -9.5),
+		Color = Color3.fromRGB(108, 78, 52),
+		Material = Enum.Material.Wood,
+		Parent = shelter,
+	})
+
+	-- ===== 2. البيت العائلي (Family House) =====
+	local house = Instance.new("Model")
+	house.Name = "FamilyHouse"
+	house.Parent = envFolder
+	local hc = Vector3.new(0, 0, 32)
+	createPart({
+		Name = "HouseFloor",
+		Size = Vector3.new(44, 0.8, 34),
+		Position = hc + Vector3.new(0, 0.4, 0),
+		Color = Color3.fromRGB(132, 98, 68),
+		Material = Enum.Material.WoodPlanks,
+		Parent = house,
+	})
+	-- جدران منخفضة/مفتوحة جزئياً لتسهيل الرؤية واللعب
+	createPart({
+		Name = "HouseBack",
+		Size = Vector3.new(44, 10, 1.2),
+		Position = hc + Vector3.new(0, 5.4, 16.5),
+		Color = Color3.fromRGB(185, 172, 152),
+		Material = Enum.Material.Concrete,
+		Parent = house,
+	})
+	createPart({
+		Name = "HouseLeft",
+		Size = Vector3.new(1.2, 10, 34),
+		Position = hc + Vector3.new(-21.5, 5.4, 0),
+		Color = Color3.fromRGB(185, 172, 152),
+		Material = Enum.Material.Concrete,
+		Parent = house,
+	})
+	createPart({
+		Name = "HouseRight",
+		Size = Vector3.new(1.2, 10, 34),
+		Position = hc + Vector3.new(21.5, 5.4, 0),
+		Color = Color3.fromRGB(185, 172, 152),
+		Material = Enum.Material.Concrete,
+		Parent = house,
+	})
+	-- جدار أمامي بمدخل واسع
+	createPart({
+		Name = "HouseFrontL",
+		Size = Vector3.new(16, 10, 1.2),
+		Position = hc + Vector3.new(-14, 5.4, -16.5),
+		Color = Color3.fromRGB(185, 172, 152),
+		Material = Enum.Material.Concrete,
+		Parent = house,
+	})
+	createPart({
+		Name = "HouseFrontR",
+		Size = Vector3.new(16, 10, 1.2),
+		Position = hc + Vector3.new(14, 5.4, -16.5),
+		Color = Color3.fromRGB(185, 172, 152),
+		Material = Enum.Material.Concrete,
+		Parent = house,
+	})
+	-- إنارة داخلية دافئة للبيت
+	local houseLightPart = createPart({
+		Name = "HouseLight",
+		Size = Vector3.new(2, 0.4, 2),
+		Position = hc + Vector3.new(0, 9.5, 0),
+		Color = Color3.fromRGB(255, 232, 185),
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+		Parent = house,
+	})
+	local hLight = Instance.new("PointLight")
+	hLight.Color = Color3.fromRGB(255, 224, 175)
+	hLight.Brightness = 1.8
+	hLight.Range = 45
+	hLight.Parent = houseLightPart
+
+	-- ===== 3. الشارع ومصابيح الإضاءة والحواجز =====
+	createPart({
+		Name = "MainRoad",
+		Size = Vector3.new(16, 0.25, 110),
+		Position = Vector3.new(0, 0.15, -5),
+		Color = Color3.fromRGB(48, 50, 56),
+		Material = Enum.Material.Asphalt,
+		Parent = envFolder,
+	})
+	-- أعمدة إنارة على جانبي الطريق
+	for _, zPos in ipairs({ -30, -8, 12 }) do
+		for _, xPos in ipairs({ -11, 11 }) do
+			createPart({
+				Name = "LampPost",
+				Size = Vector3.new(0.6, 13, 0.6),
+				Position = Vector3.new(xPos, 6.5, zPos),
+				Color = Color3.fromRGB(55, 60, 68),
+				Material = Enum.Material.Metal,
+				Parent = envFolder,
+			})
+			local bulb = createPart({
+				Name = "LampBulb",
+				Size = Vector3.new(1.4, 0.6, 1.4),
+				Position = Vector3.new(xPos, 13.1, zPos),
+				Color = Color3.fromRGB(255, 225, 155),
+				Material = Enum.Material.Neon,
+				CanCollide = false,
+				Parent = envFolder,
+			})
+			local pl = Instance.new("PointLight")
+			pl.Color = Color3.fromRGB(255, 215, 140)
+			pl.Brightness = 1.5
+			pl.Range = 28
+			pl.Parent = bulb
+		end
+	end
+
+	-- حواجز وسيارات متوقفة لإضفاء جو نهاية العالم
+	local barricades = {
+		{ Pos = Vector3.new(-28, 1.5, -18), Size = Vector3.new(7, 3, 2), Color = Color3.fromRGB(115, 86, 54) },
+		{ Pos = Vector3.new(28, 1.5, -22), Size = Vector3.new(7, 3, 2), Color = Color3.fromRGB(115, 86, 54) },
+		{ Pos = Vector3.new(-42, 2.2, 5), Size = Vector3.new(6, 4.2, 12), Color = Color3.fromRGB(145, 52, 52) },
+		{ Pos = Vector3.new(44, 2.2, -4), Size = Vector3.new(6, 4.2, 12), Color = Color3.fromRGB(52, 86, 132) },
+	}
+	for i, b in ipairs(barricades) do
+		createPart({
+			Name = "Prop_" .. i,
+			Size = b.Size,
+			Position = b.Pos,
+			Color = b.Color,
+			Material = Enum.Material.Metal,
+			Parent = envFolder,
+		})
+	end
+
+	return envFolder, dropZone
+end
+
+return ModelBuilder
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    <Item class="Script" referent="RBX00000C">
+      <Properties>
+        <string name="Name">GameManager</string>
+        <ProtectedString name="Source"><![CDATA[-- GameManager.server.luau
+-- إدارة كاملة للعبة: الإنقاذ (الزوجة/الولد/البنت)، حد حمل 3 أشياء وتفريغها بالملجأ، الأسلحة، الرمي على الأرض، والزومبي
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Debris = game:GetService("Debris")
+local RunService = game:GetService("RunService")
+
+local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local ModelBuilder = require(script.Parent:WaitForChild("ModelBuilder"))
+
+-- إعداد RemoteEvents
+local remotes = ReplicatedStorage:FindFirstChild("GameRemotes")
+if not remotes then
+	remotes = Instance.new("Folder")
+	remotes.Name = "GameRemotes"
+	remotes.Parent = ReplicatedStorage
+end
+
+local function ensureRemote(name)
+	local r = remotes:FindFirstChild(name)
+	if not r then
+		r = Instance.new("RemoteEvent")
+		r.Name = name
+		r.Parent = remotes
+	end
+	return r
+end
+
+local StateUpdate = ensureRemote("StateUpdate")
+local WeaponFire = ensureRemote("WeaponFire")
+local DropItem = ensureRemote("DropItem")
+local RestartRound = ensureRemote("RestartRound")
+local ToastMessage = ensureRemote("ToastMessage")
+local TracerFX = ensureRemote("TracerFX")
+
+-- مجلدات العالم الديناميكية
+local itemsFolder, zombiesFolder, shelterDepositedFolder, dropZone
+local roundState = {
+	Active = false,
+	TimeLeft = GameConfig.ROUND_DURATION,
+	FamilySaved = { Wife = false, Son = false, Daughter = false },
+	SuppliesSaved = 0,
+	ZombiesKilled = 0,
+	Result = nil, -- "Win" | "Lose" | nil
+}
+
+-- مخزون الحمل لكل لاعب (الحد الأقصى 3 أشياء)
+local playerCarry = {} -- [player] = { { Type="Supply"|"Family", Id=..., Name=..., Data=... }, ... }
+local playerCooldowns = {} -- [player] = tick()
+local playerDepositLock = {} -- [player] = tick()
+
+local function getCarryList(player)
+	if not playerCarry[player] then
+		playerCarry[player] = {}
+	end
+	return playerCarry[player]
+end
+
+local function broadcastState()
+	for _, player in ipairs(Players:GetPlayers()) do
+		local carry = getCarryList(player)
+		local carryNames = {}
+		for _, item in ipairs(carry) do
+			table.insert(carryNames, item.Name)
+		end
+		StateUpdate:FireClient(player, {
+			Active = roundState.Active,
+			TimeLeft = math.max(0, math.ceil(roundState.TimeLeft)),
+			FamilySaved = roundState.FamilySaved,
+			SuppliesSaved = roundState.SuppliesSaved,
+			ZombiesKilled = roundState.ZombiesKilled,
+			CarryCount = #carry,
+			MaxCarry = GameConfig.MAX_CARRY_ITEMS,
+			CarryNames = carryNames,
+			Result = roundState.Result,
+		})
+	end
+end
+
+-- إيجاد نقطة الأرض بدقة بالرايكاست عشان الغرض المرمي يثبت على الأرض بوضوح
+local function findGroundPosition(originPos, ignoreList)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = ignoreList or {}
+	local res = workspace:Raycast(originPos + Vector3.new(0, 4, 0), Vector3.new(0, -20, 0), params)
+	if res then
+		return res.Position
+	end
+	return Vector3.new(originPos.X, 0.5, originPos.Z)
+end
+
+-- منح اللاعب سلاح Tool محسّن
+local function giveWeaponTool(player, weaponId)
+	local def = GameConfig.WEAPONS[weaponId]
+	if not def then return end
+
+	local tool = Instance.new("Tool")
+	tool.Name = def.ArabicName
+	tool:SetAttribute("WeaponId", weaponId)
+	tool.RequiresHandle = true
+	tool.CanBeDropped = false -- نتحكم بالرمي عبر زر G لوضع السلاح بشكل واضح على الأرض
+
+	ModelBuilder.BuildWeaponGeometry(def, tool, true)
+
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	if backpack then
+		tool.Parent = backpack
+	end
+	return tool
+end
+
+-- ربط زر الالتقاط للأغراض المرمية على الأرض
+local function bindGroundItemPrompt(model)
+	local primary = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart")
+	if not primary then return end
+	local prompt = primary:FindFirstChild("PickupPrompt")
+	if not prompt then return end
+
+	prompt.Triggered:Connect(function(player)
+		if not roundState.Active or not model.Parent then return end
+		local itemType = model:GetAttribute("ItemType")
+
+		if itemType == "Weapon" then
+			local weaponId = model:GetAttribute("WeaponId")
+			local def = GameConfig.WEAPONS[weaponId]
+			if not def then return end
+			model:Destroy()
+			giveWeaponTool(player, weaponId)
+			ToastMessage:FireClient(player, "تم التقاط السلاح: " .. def.ArabicName, Color3.fromRGB(255, 200, 70))
+			return
+		end
+
+		local carry = getCarryList(player)
+		if #carry >= GameConfig.MAX_CARRY_ITEMS then
+			ToastMessage:FireClient(player, "يدك ممتلئة (3/3)! فرّغ الأغراض في الملجأ أولاً", Color3.fromRGB(255, 95, 95))
+			return
+		end
+
+		if itemType == "Family" then
+			local familyId = model:GetAttribute("FamilyId")
+			local displayName = model:GetAttribute("DisplayName")
+			table.insert(carry, {
+				Type = "Family",
+				Id = familyId,
+				Name = displayName,
+			})
+			model:Destroy()
+			ToastMessage:FireClient(player, "تحمل الآن: " .. displayName .. " — أسرع إلى الملجأ!", Color3.fromRGB(80, 255, 145))
+			broadcastState()
+		elseif itemType == "Supply" then
+			local supplyId = model:GetAttribute("SupplyId")
+			local displayName = model:GetAttribute("DisplayName")
+			table.insert(carry, {
+				Type = "Supply",
+				Id = supplyId,
+				Name = displayName,
+			})
+			model:Destroy()
+			ToastMessage:FireClient(player, "تم حمل: " .. displayName .. " (" .. tostring(#carry) .. "/3)", Color3.fromRGB(90, 225, 255))
+			broadcastState()
+		end
+	end)
+end
+
+-- وضع فرد العائلة بشكل آمن وواقف داخل الملجأ بعد إنقاذه
+local function placeRescuedFamilyInShelter(familyId)
+	local memberDef
+	for _, m in ipairs(GameConfig.FAMILY_MEMBERS) do
+		if m.Id == familyId then
+			memberDef = m
+			break
+		end
+	end
+	if not memberDef then return end
+
+	local savedIndex = 0
+	if familyId == "Wife" then savedIndex = -1
+	elseif familyId == "Son" then savedIndex = 0
+	else savedIndex = 1 end
+
+	local model = ModelBuilder.CreateFamilyMember(memberDef, shelterDepositedFolder)
+	local primary = model.PrimaryPart
+	if primary then
+		local prompt = primary:FindFirstChild("PickupPrompt")
+		if prompt then prompt:Destroy() end
+		local hl = model:FindFirstChild("GroundHighlight")
+		if hl then hl:Destroy() end
+		local tag = primary:FindFirstChild("ItemTag")
+		if tag then
+			local label = tag:FindFirstChildWhichIsA("TextLabel", true)
+			if label then
+				label.Text = memberDef.ArabicName .. " (بأمان)"
+				label.TextColor3 = Color3.fromRGB(95, 255, 150)
+			end
+		end
+	end
+	-- وقفة طبيعية آمنة داخل الملجأ
+	local standPos = GameConfig.SHELTER_CENTER + Vector3.new(savedIndex * 5, 1.2 * (memberDef.Scale or 1), -4.5)
+	model:PivotTo(CFrame.new(standPos))
+end
+
+-- وضع المؤونة المفرّغة على رف الملجأ بشكل مرتب
+local function placeDepositedSupplyInShelter(supplyId)
+	local supplyDef
+	for _, s in ipairs(GameConfig.SUPPLIES) do
+		if s.Id == supplyId then
+			supplyDef = s
+			break
+		end
+	end
+	if not supplyDef then return end
+
+	local idx = roundState.SuppliesSaved
+	local col = (idx % 5) - 2
+	local row = math.floor(idx / 5)
+	local shelfPos = GameConfig.SHELTER_CENTER + Vector3.new(col * 2.1, 1.4 + row * 1.1, -9.5)
+	local model = ModelBuilder.CreateGroundSupply(supplyDef, shelfPos, shelterDepositedFolder)
+	local primary = model.PrimaryPart
+	if primary then
+		local prompt = primary:FindFirstChild("PickupPrompt")
+		if prompt then prompt:Destroy() end
+		local tag = primary:FindFirstChild("ItemTag")
+		if tag then tag:Destroy() end
+		local hl = model:FindFirstChild("GroundHighlight")
+		if hl then hl:Destroy() end
+	end
+	model:PivotTo(CFrame.new(shelfPos))
+end
+
+local function checkVictoryCondition()
+	if not roundState.Active then return end
+	if roundState.FamilySaved.Wife and roundState.FamilySaved.Son and roundState.FamilySaved.Daughter then
+		roundState.Active = false
+		roundState.Result = "Win"
+		broadcastState()
+	end
+end
+
+-- تفريغ الأغراض والعائلة تلقائياً عند دخول الملجأ
+local function depositPlayerItems(player)
+	if not roundState.Active then return end
+	local now = tick()
+	if playerDepositLock[player] and now - playerDepositLock[player] < 0.6 then
+		return
+	end
+	playerDepositLock[player] = now
+
+	local carry = getCarryList(player)
+	if #carry == 0 then
+		checkVictoryCondition()
+		return
+	end
+
+	local depositedCount = 0
+	local rescuedNames = {}
+
+	for _, item in ipairs(carry) do
+		if item.Type == "Family" then
+			if not roundState.FamilySaved[item.Id] then
+				roundState.FamilySaved[item.Id] = true
+				placeRescuedFamilyInShelter(item.Id)
+				table.insert(rescuedNames, item.Name)
+			end
+		elseif item.Type == "Supply" then
+			roundState.SuppliesSaved += 1
+			placeDepositedSupplyInShelter(item.Id)
+			depositedCount += 1
+		end
+	end
+
+	playerCarry[player] = {}
+
+	if #rescuedNames > 0 then
+		ToastMessage:FireClient(player, "أدخلت للملجأ: " .. table.concat(rescuedNames, "، ") .. "!", Color3.fromRGB(70, 255, 140))
+	elseif depositedCount > 0 then
+		ToastMessage:FireClient(player, "تم تفريغ " .. tostring(depositedCount) .. " أغراض في الملجأ! يمكنك حمل 3 أشياء أخرى", Color3.fromRGB(100, 235, 255))
+	end
+
+	broadcastState()
+	checkVictoryCondition()
+end
+
+-- رمي غرض أو سلاح على الأرض بوضوح (زر G)
+DropItem.OnServerEvent:Connect(function(player)
+	if not roundState.Active then return end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+
+	local dropOrigin = hrp.Position + hrp.CFrame.LookVector * 4.2
+	local groundPos = findGroundPosition(dropOrigin, { char, zombiesFolder })
+
+	-- أولاً: إذا كان اللاعب يحمل سلاحاً في يده الآن، يرميه على الأرض بشكل واضح
+	local equippedTool = char:FindFirstChildWhichIsA("Tool")
+	if equippedTool then
+		local weaponId = equippedTool:GetAttribute("WeaponId")
+		local def = weaponId and GameConfig.WEAPONS[weaponId]
+		if def then
+			equippedTool:Destroy()
+			local droppedModel = ModelBuilder.CreateGroundWeapon(def, groundPos, itemsFolder)
+			bindGroundItemPrompt(droppedModel)
+			ToastMessage:FireClient(player, "تم رمي السلاح على الأرض: " .. def.ArabicName, Color3.fromRGB(255, 200, 75))
+			return
+		end
+	end
+
+	-- ثانياً: إذا كان يحمل أغراضاً في قائمة الحمل (3 أشياء)، يرمي آخر غرض على الأرض
+	local carry = getCarryList(player)
+	if #carry > 0 then
+		local popped = table.remove(carry, #carry)
+		if popped.Type == "Family" then
+			for _, m in ipairs(GameConfig.FAMILY_MEMBERS) do
+				if m.Id == popped.Id then
+					local copyDef = table.clone(m)
+					copyDef.SpawnPos = groundPos
+					local famModel = ModelBuilder.CreateFamilyMember(copyDef, itemsFolder)
+					bindGroundItemPrompt(famModel)
+					break
+				end
+			end
+		elseif popped.Type == "Supply" then
+			for _, s in ipairs(GameConfig.SUPPLIES) do
+				if s.Id == popped.Id then
+					local supModel = ModelBuilder.CreateGroundSupply(s, groundPos, itemsFolder)
+					bindGroundItemPrompt(supModel)
+					break
+				end
+			end
+		end
+		ToastMessage:FireClient(player, "تم رمي: " .. popped.Name .. " على الأرض", Color3.fromRGB(160, 220, 255))
+		broadcastState()
+	end
+end)
+
+-- إطلاق النار أو الضرب بالسلاح على الزومبي
+WeaponFire.OnServerEvent:Connect(function(player, weaponId, targetPos)
+	if not roundState.Active then return end
+	local def = GameConfig.WEAPONS[weaponId]
+	if not def then return end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+
+	local tool = char:FindFirstChildWhichIsA("Tool")
+	if not tool or tool:GetAttribute("WeaponId") ~= weaponId then return end
+
+	local now = tick()
+	if playerCooldowns[player] and now - playerCooldowns[player] < def.FireRate * 0.85 then
+		return
+	end
+	playerCooldowns[player] = now
+
+	local muzzle = tool:FindFirstChild("Muzzle") or tool:FindFirstChild("Handle") or hrp
+	local origin = muzzle.Position
+	local baseDir = (targetPos - origin)
+	if baseDir.Magnitude < 0.01 then
+		baseDir = hrp.CFrame.LookVector
+	else
+		baseDir = baseDir.Unit
+	end
+
+	local rayParams = RaycastParams.new()
+	rayParams.FilterType = Enum.RaycastFilterType.Exclude
+	rayParams.FilterDescendantsInstances = { char, itemsFolder }
+
+	for _ = 1, def.Pellets do
+		local spreadVec = Vector3.new(
+			(math.random() - 0.5) * 2 * def.Spread,
+			(math.random() - 0.5) * 2 * def.Spread,
+			(math.random() - 0.5) * 2 * def.Spread
+		)
+		local dir = (baseDir + spreadVec).Unit * def.Range
+		local res = workspace:Raycast(origin, dir, rayParams)
+		local endPos = res and res.Position or (origin + dir)
+
+		if not def.IsMelee then
+			TracerFX:FireAllClients(origin, endPos, def.Accent)
+		end
+
+		if res and res.Instance then
+			local hitModel = res.Instance:FindFirstAncestorOfClass("Model")
+			if hitModel and hitModel:GetAttribute("IsZombie") then
+				local zHum = hitModel:FindFirstChildOfClass("Humanoid")
+				if zHum and zHum.Health > 0 then
+					zHum:TakeDamage(def.Damage)
+					if zHum.Health <= 0 then
+						roundState.ZombiesKilled += 1
+						broadcastState()
+						Debris:AddItem(hitModel, 2.2)
+					end
+				end
+			end
+		end
+	end
+end)
+
+-- تهيئة جولة جديدة بالكامل
+local function startNewRound()
+	if itemsFolder then itemsFolder:Destroy() end
+	if zombiesFolder then zombiesFolder:Destroy() end
+	if shelterDepositedFolder then shelterDepositedFolder:Destroy() end
+
+	itemsFolder = Instance.new("Folder")
+	itemsFolder.Name = "WorldItems"
+	itemsFolder.Parent = workspace
+
+	zombiesFolder = Instance.new("Folder")
+	zombiesFolder.Name = "Zombies"
+	zombiesFolder.Parent = workspace
+
+	shelterDepositedFolder = Instance.new("Folder")
+	shelterDepositedFolder.Name = "ShelterDeposited"
+	shelterDepositedFolder.Parent = workspace
+
+	roundState.Active = true
+	roundState.TimeLeft = GameConfig.ROUND_DURATION
+	roundState.FamilySaved = { Wife = false, Son = false, Daughter = false }
+	roundState.SuppliesSaved = 0
+	roundState.ZombiesKilled = 0
+	roundState.Result = nil
+
+	for _, p in ipairs(Players:GetPlayers()) do
+		playerCarry[p] = {}
+		local bp = p:FindFirstChildOfClass("Backpack")
+		if bp then
+			for _, t in ipairs(bp:GetChildren()) do
+				if t:IsA("Tool") then t:Destroy() end
+			end
+		end
+		if p.Character then
+			for _, t in ipairs(p.Character:GetChildren()) do
+				if t:IsA("Tool") then t:Destroy() end
+			end
+			local hrp = p.Character:FindFirstChild("HumanoidRootPart")
+			if hrp then
+				hrp.CFrame = CFrame.new(GameConfig.SHELTER_CENTER + Vector3.new(0, 3, 6))
+			end
+			local hum = p.Character:FindFirstChildOfClass("Humanoid")
+			if hum then
+				hum.Health = hum.MaxHealth
+			end
+		end
+		giveWeaponTool(p, "Pistol")
+	end
+
+	-- 1. وضع أفراد العائلة الثلاثة على الأرض (الزوجة، الولد، البنت)
+	for _, memberDef in ipairs(GameConfig.FAMILY_MEMBERS) do
+		local famModel = ModelBuilder.CreateFamilyMember(memberDef, itemsFolder)
+		bindGroundItemPrompt(famModel)
+	end
+
+	-- 2. وضع الأسلحة المحسّنة على الأرض بشكل واضح ومرتب
+	local weaponSpawns = {
+		{ Id = "M4Rifle", Pos = Vector3.new(-8, 0.5, -24) },
+		{ Id = "Shotgun", Pos = Vector3.new(9, 0.5, -18) },
+		{ Id = "Axe", Pos = Vector3.new(-14, 0.5, 10) },
+		{ Id = "Pistol", Pos = Vector3.new(12, 0.5, 22) },
+	}
+	for _, ws in ipairs(weaponSpawns) do
+		local def = GameConfig.WEAPONS[ws.Id]
+		if def then
+			local m = ModelBuilder.CreateGroundWeapon(def, ws.Pos, itemsFolder)
+			bindGroundItemPrompt(m)
+		end
+	end
+
+	-- 3. وضع المؤن والأغراض على الأرض داخل البيت وحوله
+	local supplySpawns = {
+		{ Supply = GameConfig.SUPPLIES[1], Pos = Vector3.new(-10, 1.0, 26) },
+		{ Supply = GameConfig.SUPPLIES[2], Pos = Vector3.new(10, 1.0, 28) },
+		{ Supply = GameConfig.SUPPLIES[3], Pos = Vector3.new(0, 1.0, 38) },
+		{ Supply = GameConfig.SUPPLIES[4], Pos = Vector3.new(-14, 1.0, 36) },
+		{ Supply = GameConfig.SUPPLIES[5], Pos = Vector3.new(15, 1.0, 36) },
+		{ Supply = GameConfig.SUPPLIES[6], Pos = Vector3.new(-4, 0.5, 6) },
+		{ Supply = GameConfig.SUPPLIES[1], Pos = Vector3.new(18, 0.5, -4) },
+		{ Supply = GameConfig.SUPPLIES[2], Pos = Vector3.new(-22, 0.5, -2) },
+		{ Supply = GameConfig.SUPPLIES[3], Pos = Vector3.new(6, 0.5, 14) },
+	}
+	for _, sp in ipairs(supplySpawns) do
+		local m = ModelBuilder.CreateGroundSupply(sp.Supply, sp.Pos, itemsFolder)
+		bindGroundItemPrompt(m)
+	end
+
+	broadcastState()
+end
+
+RestartRound.OnServerEvent:Connect(function()
+	startNewRound()
+end)
+
+-- بناء البيئة مرة واحدة عند بدء السيرفر
+local _, dz = ModelBuilder.BuildWorldEnvironment(workspace)
+dropZone = dz
+
+-- عند دخول أي لاعب
+Players.PlayerAdded:Connect(function(player)
+	playerCarry[player] = {}
+	player.CharacterAdded:Connect(function(char)
+		task.wait(0.2)
+		local hrp = char:FindFirstChild("HumanoidRootPart")
+		if hrp then
+			hrp.CFrame = CFrame.new(GameConfig.SHELTER_CENTER + Vector3.new(0, 3, 6))
+		end
+		giveWeaponTool(player, "Pistol")
+		broadcastState()
+	end)
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	playerCarry[player] = nil
+	playerCooldowns[player] = nil
+	playerDepositLock[player] = nil
+end)
+
+-- بدء الجولة الأولى
+startNewRound()
+
+-- حلقة العداد والتحقق من دخول الملجأ
+task.spawn(function()
+	while true do
+		task.wait(0.25)
+		if roundState.Active then
+			roundState.TimeLeft -= 0.25
+			if roundState.TimeLeft <= 0 then
+				roundState.Active = false
+				roundState.Result = "Lose"
+				broadcastState()
+			else
+				-- فحص اللاعبين الذين دخلوا منطقة الملجأ لتفريغ الأغراض والعائلة تلقائياً
+				for _, player in ipairs(Players:GetPlayers()) do
+					local char = player.Character
+					local hrp = char and char:FindFirstChild("HumanoidRootPart")
+					if hrp then
+						local dist = (hrp.Position - GameConfig.SHELTER_CENTER).Magnitude
+						if dist <= 13 then
+							depositPlayerItems(player)
+						end
+					end
+				end
+				broadcastState()
+			end
+		end
+	end
+end)
+
+-- حلقة توليد وذكاء الزومبي المحسّن
+local zombieSpawnPoints = {
+	Vector3.new(-48, 1, 20),
+	Vector3.new(48, 1, 22),
+	Vector3.new(-42, 1, -15),
+	Vector3.new(45, 1, -18),
+	Vector3.new(0, 1, 66),
+	Vector3.new(-28, 1, 60),
+	Vector3.new(30, 1, 58),
+}
+
+task.spawn(function()
+	while true do
+		task.wait(GameConfig.ZOMBIE_CONFIG.SpawnInterval)
+		if roundState.Active and zombiesFolder then
+			local alive = 0
+			for _, z in ipairs(zombiesFolder:GetChildren()) do
+				local h = z:FindFirstChildOfClass("Humanoid")
+				if h and h.Health > 0 then
+					alive += 1
+				end
+			end
+			if alive < GameConfig.ZOMBIE_CONFIG.MaxAlive then
+				local sp = zombieSpawnPoints[math.random(1, #zombieSpawnPoints)]
+				ModelBuilder.CreateEnhancedZombie(sp, GameConfig.ZOMBIE_CONFIG, zombiesFolder)
+			end
+		end
+	end
+end)
+
+-- حركة ومطاردة وهجوم الزومبي (مع احترام المنطقة الآمنة للملجأ)
+local zombieAttackTimes = {}
+task.spawn(function()
+	while true do
+		task.wait(0.35)
+		if roundState.Active and zombiesFolder then
+			for _, z in ipairs(zombiesFolder:GetChildren()) do
+				local zHum = z:FindFirstChildOfClass("Humanoid")
+				local zRoot = z:FindFirstChild("HumanoidRootPart")
+				if zHum and zRoot and zHum.Health > 0 then
+					local nearestPlayer, nearestDist = nil, 180
+					for _, p in ipairs(Players:GetPlayers()) do
+						local char = p.Character
+						local pRoot = char and char:FindFirstChild("HumanoidRootPart")
+						local pHum = char and char:FindFirstChildOfClass("Humanoid")
+						if pRoot and pHum and pHum.Health > 0 then
+							-- لا يطارد الزومبي اللاعب إذا كان داخل الملجأ الآمن
+							local playerShelterDist = (pRoot.Position - GameConfig.SHELTER_CENTER).Magnitude
+							if playerShelterDist > GameConfig.SHELTER_SAFE_RADIUS then
+								local d = (pRoot.Position - zRoot.Position).Magnitude
+								if d < nearestDist then
+									nearestDist = d
+									nearestPlayer = p
+								end
+							end
+						end
+					end
+
+					if nearestPlayer and nearestPlayer.Character then
+						local targetRoot = nearestPlayer.Character:FindFirstChild("HumanoidRootPart")
+						local targetHum = nearestPlayer.Character:FindFirstChildOfClass("Humanoid")
+						if targetRoot and targetHum then
+							zHum:MoveTo(targetRoot.Position)
+							if nearestDist <= GameConfig.ZOMBIE_CONFIG.AttackRange then
+								local now = tick()
+								if not zombieAttackTimes[z] or now - zombieAttackTimes[z] >= GameConfig.ZOMBIE_CONFIG.AttackCooldown then
+									zombieAttackTimes[z] = now
+									targetHum:TakeDamage(GameConfig.ZOMBIE_CONFIG.Damage)
+								end
+							end
+						end
+					else
+						-- تجوّل الزومبي خارج الملجأ
+						if (zRoot.Position - GameConfig.SHELTER_CENTER).Magnitude < GameConfig.SHELTER_SAFE_RADIUS + 4 then
+							zHum:MoveTo(Vector3.new(0, 1, 10))
+						end
+					end
+				end
+			end
+		end
+	end
+end)
+]]></ProtectedString>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="RBX00000D">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="RBX00000E">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+    <Item class="LocalScript" referent="RBX00000F">
+      <Properties>
+        <string name="Name">ClientController</string>
+        <ProtectedString name="Source"><![CDATA[-- ClientController.client.luau
+-- واجهة نظيفة تماماً (بدون شريط مهمات أعلى اليسار وبدون تعليمات بالأسفل) + تحكم الأسلحة ورمي الأغراض
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local Debris = game:GetService("Debris")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+
+local remotes = ReplicatedStorage:WaitForChild("GameRemotes")
+local StateUpdate = remotes:WaitForChild("StateUpdate")
+local WeaponFire = remotes:WaitForChild("WeaponFire")
+local DropItem = remotes:WaitForChild("DropItem")
+local RestartRound = remotes:WaitForChild("RestartRound")
+local ToastMessage = remotes:WaitForChild("ToastMessage")
+local TracerFX = remotes:WaitForChild("TracerFX")
+
+-- ===== بناء واجهة نظيفة (أعلى المنتصف فقط — لا يوجد أي شيء أعلى اليسار ولا في الأسفل) =====
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "CleanShelterHUD"
+screenGui.ResetOnSpawn = false
+screenGui.IgnoreGuiInset = true
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- شريط علوي أنيق في المنتصف فقط
+local topBar = Instance.new("Frame")
+topBar.Name = "TopCenterBar"
+topBar.AnchorPoint = Vector2.new(0.5, 0)
+topBar.Position = UDim2.new(0.5, 0, 0, 14)
+topBar.Size = UDim2.new(0, 520, 0, 54)
+topBar.BackgroundColor3 = Color3.fromRGB(16, 20, 28)
+topBar.BackgroundTransparency = 0.18
+topBar.BorderSizePixel = 0
+topBar.Parent = screenGui
+
+local topCorner = Instance.new("UICorner")
+topCorner.CornerRadius = UDim.new(0, 14)
+topCorner.Parent = topBar
+
+local topStroke = Instance.new("UIStroke")
+topStroke.Color = Color3.fromRGB(70, 90, 120)
+topStroke.Thickness = 1.4
+topStroke.Parent = topBar
+
+local layout = Instance.new("UIListLayout")
+layout.FillDirection = Enum.FillDirection.Horizontal
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+layout.VerticalAlignment = Enum.VerticalAlignment.Center
+layout.Padding = UDim.new(0, 10)
+layout.Parent = topBar
+
+local function makeBadge(width, text, textColor)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(0, width, 0, 36)
+	f.BackgroundColor3 = Color3.fromRGB(28, 34, 46)
+	f.BorderSizePixel = 0
+	f.Parent = topBar
+
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 9)
+	c.Parent = f
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, -6, 1, 0)
+	lbl.Position = UDim2.new(0, 3, 0, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 14
+	lbl.TextColor3 = textColor or Color3.fromRGB(245, 248, 255)
+	lbl.Text = text
+	lbl.Parent = f
+
+	return f, lbl
+end
+
+local _, timerLabel = makeBadge(78, "03:00", Color3.fromRGB(255, 220, 95))
+local wifeFrame, wifeLabel = makeBadge(78, "الزوجة", Color3.fromRGB(255, 130, 165))
+local sonFrame, sonLabel = makeBadge(70, "الولد", Color3.fromRGB(120, 195, 255))
+local daughterFrame, daughterLabel = makeBadge(70, "البنت", Color3.fromRGB(240, 165, 255))
+local _, carryLabel = makeBadge(92, "الحمل: 0/3", Color3.fromRGB(95, 230, 255))
+local _, shelterLabel = makeBadge(76, "الملجأ: 0", Color3.fromRGB(140, 255, 175))
+
+-- إشعار قصير يختفي تلقائياً أسفل الشريط العلوي
+local toastLabel = Instance.new("TextLabel")
+toastLabel.Name = "Toast"
+toastLabel.AnchorPoint = Vector2.new(0.5, 0)
+toastLabel.Position = UDim2.new(0.5, 0, 0, 76)
+toastLabel.Size = UDim2.new(0, 440, 0, 36)
+toastLabel.BackgroundColor3 = Color3.fromRGB(18, 22, 32)
+toastLabel.BackgroundTransparency = 1
+toastLabel.TextTransparency = 1
+toastLabel.Font = Enum.Font.GothamBold
+toastLabel.TextSize = 15
+toastLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+toastLabel.Text = ""
+toastLabel.Parent = screenGui
+
+local toastCorner = Instance.new("UICorner")
+toastCorner.CornerRadius = UDim.new(0, 10)
+toastCorner.Parent = toastLabel
+
+local toastToken = 0
+ToastMessage.OnClientEvent:Connect(function(msg, color)
+	toastToken += 1
+	local myToken = toastToken
+	toastLabel.Text = msg
+	toastLabel.TextColor3 = color or Color3.fromRGB(255, 255, 255)
+	toastLabel.BackgroundTransparency = 0.2
+	toastLabel.TextTransparency = 0
+
+	task.delay(2.4, function()
+		if myToken == toastToken then
+			TweenService:Create(toastLabel, TweenInfo.new(0.35), {
+				BackgroundTransparency = 1,
+				TextTransparency = 1,
+			}):Play()
+		end
+	end)
+end)
+
+-- شاشة الفوز / الخسارة (تظهر فقط عند انتهاء الجولة)
+local endOverlay = Instance.new("Frame")
+endOverlay.Name = "EndOverlay"
+endOverlay.AnchorPoint = Vector2.new(0.5, 0.5)
+endOverlay.Position = UDim2.new(0.5, 0, 0.5, 0)
+endOverlay.Size = UDim2.new(0, 420, 0, 240)
+endOverlay.BackgroundColor3 = Color3.fromRGB(18, 22, 32)
+endOverlay.BackgroundTransparency = 0.08
+endOverlay.Visible = false
+endOverlay.Parent = screenGui
+
+local endCorner = Instance.new("UICorner")
+endCorner.CornerRadius = UDim.new(0, 18)
+endCorner.Parent = endOverlay
+
+local endStroke = Instance.new("UIStroke")
+endStroke.Color = Color3.fromRGB(80, 235, 145)
+endStroke.Thickness = 2
+endStroke.Parent = endOverlay
+
+local endTitle = Instance.new("TextLabel")
+endTitle.Size = UDim2.new(1, -24, 0, 56)
+endTitle.Position = UDim2.new(0, 12, 0, 20)
+endTitle.BackgroundTransparency = 1
+endTitle.Font = Enum.Font.GothamBlack
+endTitle.TextSize = 28
+endTitle.TextColor3 = Color3.fromRGB(90, 255, 150)
+endTitle.Text = "فزت! أنقذت العائلة!"
+endTitle.Parent = endOverlay
+
+local endStats = Instance.new("TextLabel")
+endStats.Size = UDim2.new(1, -24, 0, 66)
+endStats.Position = UDim2.new(0, 12, 0, 82)
+endStats.BackgroundTransparency = 1
+endStats.Font = Enum.Font.GothamMedium
+endStats.TextSize = 16
+endStats.TextColor3 = Color3.fromRGB(220, 230, 245)
+endStats.TextWrapped = true
+endStats.Text = ""
+endStats.Parent = endOverlay
+
+local replayBtn = Instance.new("TextButton")
+replayBtn.AnchorPoint = Vector2.new(0.5, 1)
+replayBtn.Position = UDim2.new(0.5, 0, 1, -22)
+replayBtn.Size = UDim2.new(0, 200, 0, 46)
+replayBtn.BackgroundColor3 = Color3.fromRGB(52, 195, 115)
+replayBtn.Font = Enum.Font.GothamBold
+replayBtn.TextSize = 18
+replayBtn.TextColor3 = Color3.fromRGB(15, 22, 18)
+replayBtn.Text = "العب مجدداً"
+replayBtn.Parent = endOverlay
+
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(0, 11)
+btnCorner.Parent = replayBtn
+
+replayBtn.MouseButton1Click:Connect(function()
+	endOverlay.Visible = false
+	RestartRound:FireServer()
+end)
+
+-- تحديث الحالة من السيرفر
+local function styleFamilyBadge(frame, label, name, saved)
+	if saved then
+		frame.BackgroundColor3 = Color3.fromRGB(32, 110, 64)
+		label.TextColor3 = Color3.fromRGB(185, 255, 205)
+		label.Text = "✓ " .. name
+	else
+		frame.BackgroundColor3 = Color3.fromRGB(28, 34, 46)
+		label.TextColor3 = Color3.fromRGB(235, 235, 245)
+		label.Text = name
+	end
+end
+
+StateUpdate.OnClientEvent:Connect(function(state)
+	local mins = math.floor(state.TimeLeft / 60)
+	local secs = state.TimeLeft % 60
+	timerLabel.Text = string.format("%02d:%02d", mins, secs)
+
+	styleFamilyBadge(wifeFrame, wifeLabel, "الزوجة", state.FamilySaved.Wife)
+	styleFamilyBadge(sonFrame, sonLabel, "الولد", state.FamilySaved.Son)
+	styleFamilyBadge(daughterFrame, daughterLabel, "البنت", state.FamilySaved.Daughter)
+
+	carryLabel.Text = string.format("الحمل: %d/%d", state.CarryCount, state.MaxCarry)
+	shelterLabel.Text = string.format("الملجأ: %d", state.SuppliesSaved)
+
+	if state.Result == "Win" then
+		endOverlay.Visible = true
+		endStroke.Color = Color3.fromRGB(80, 245, 145)
+		endTitle.TextColor3 = Color3.fromRGB(90, 255, 150)
+		endTitle.Text = "مبروك! وصلت العائلة للملجأ!"
+		endStats.Text = string.format("أغراض في الملجأ: %d  |  زومبي تم القضاء عليهم: %d", state.SuppliesSaved, state.ZombiesKilled)
+	elseif state.Result == "Lose" then
+		endOverlay.Visible = true
+		endStroke.Color = Color3.fromRGB(245, 85, 85)
+		endTitle.TextColor3 = Color3.fromRGB(255, 110, 110)
+		endTitle.Text = "انتهى الوقت!"
+		endStats.Text = "حاول مجدداً وأدخل الزوجة والولد والبنت إلى الملجأ بأسرع وقت."
+	else
+		endOverlay.Visible = false
+	end
+end)
+
+-- تأثير طلقة مضيئة (Tracer)
+TracerFX.OnClientEvent:Connect(function(startPos, endPos, color)
+	local dist = (endPos - startPos).Magnitude
+	if dist < 0.2 then return end
+	local beam = Instance.new("Part")
+	beam.Anchored = true
+	beam.CanCollide = false
+	beam.CastShadow = false
+	beam.Material = Enum.Material.Neon
+	beam.Color = color or Color3.fromRGB(255, 220, 90)
+	beam.Size = Vector3.new(0.12, 0.12, dist)
+	beam.CFrame = CFrame.lookAt(startPos, endPos) * CFrame.new(0, 0, -dist / 2)
+	beam.Parent = workspace
+	Debris:AddItem(beam, 0.08)
+end)
+
+-- إطلاق النار بالضغط بالماوس + رمي الغرض/السلاح بزر G
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+
+	if input.KeyCode == Enum.KeyCode.G then
+		DropItem:FireServer()
+		return
+	end
+
+	if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		local char = player.Character
+		if not char then return end
+		local tool = char:FindFirstChildWhichIsA("Tool")
+		if not tool then return end
+		local weaponId = tool:GetAttribute("WeaponId")
+		if not weaponId then return end
+		WeaponFire:FireServer(weaponId, mouse.Hit.Position)
+	end
+end)
+]]></ProtectedString>
+      </Properties>
+    </Item>
+    </Item>
+  </Item>
+</roblox>
